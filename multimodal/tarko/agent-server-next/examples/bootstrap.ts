@@ -34,7 +34,7 @@ const server = new AgentServer({
       type: process.env.NATIVE_THINKING === 'true' ? 'enabled' : 'disabled',
     },
     server: {
-      port: 6000,
+      port: 8080,
       runtimeSettings: {
         schema: {
           type: 'object',
@@ -109,6 +109,10 @@ const server = new AgentServer({
           return token;
         },
       },
+    },
+    tenant: {
+      mode: "multi",
+      auth: true,
     },
     webui: {
       type: 'static',
